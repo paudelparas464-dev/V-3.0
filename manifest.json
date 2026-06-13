@@ -1,0 +1,21 @@
+{
+  "name": "FF Sensitivity Engine",
+  "short_name": "FF Sensi",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#ff4500",
+  "orientation": "landscape",
+  "icons": [
+    {
+      "src": "pwa_logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "pwa_logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NEURAL ENGINE V3.0 - ELITE</title>
+    <link rel="manifest" href="manifest.json">
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: 'Orbitron', sans-serif; overflow: hidden; touch-action: none; background: radial-gradient(circle at center, #001a1a 0%, #000 100%); }
+        #dashboard { position: fixed; top: 20px; left: 20px; background: rgba(0, 40, 40, 0.7); border: 1px solid #0ff; padding: 25px; border-radius: 15px; backdrop-filter: blur(10px); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3); }
+        .title { font-size: 20px; color: #0ff; text-shadow: 0 0 10px #0ff; margin-bottom: 15px; }
+        .stat { margin-bottom: 10px; font-size: 14px; letter-spacing: 1px; }
+        .active { color: #0ff; font-weight: bold; }
+        .neural { color: #f0f; font-weight: bold; }
+        #crosshair { position: absolute; width: 50px; height: 50px; top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+        .ring { position: absolute; width: 100%; height: 100%; border: 1px solid #0ff; border-radius: 50%; opacity: 0.5; transition: all 0.1s; }
+        .dot { position: absolute; width: 4px; height: 4px; background: #0ff; border-radius: 50%; top: 23px; left: 23px; }
+        .snapped { border-color: #f0f !important; box-shadow: 0 0 30px #f0f; width: 80px; height: 80px; left: -15px; top: -15px; opacity: 1; }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="dashboard">
+        <div class="title">NEURAL ENGINE V3.0</div>
+        <div class="stat">HARDWARE: <span class="active">SAMSUNG A17 (90Hz)</span></div>
+        <div class="stat">PREDICTION: <span class="neural">NEURAL ACTIVE</span></div>
+        <div class="stat">AUTO-DRAG: <span class="active">OPTIMIZED</span></div>
+        <div class="stat">STATUS: <span id="status-text">CALIBRATING...</span></div>
+    </div>
+
+    <div id="crosshair">
+        <div id="ring" class="ring"></div>
+        <div class="dot"></div>
+    </div>
+
+    <script src="enginebundle.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js').then(reg => reg.update());
+        }
+
+        const statusText = document.getElementById('status-text');
+        const ring = document.getElementById('ring');
+        const crosshair = document.getElementById('crosshair');
+
+        window.addEventListener('aimMove', (e) => {
+            const { x, y, isSnapped, vel } = e.detail;
+            
+            if (isSnapped) {
+                statusText.innerText = "HEAD-SNAP ACTIVE";
+                statusText.style.color = "#f0f";
+                ring.classList.add('snapped');
+            } else {
+                statusText.innerText = vel > 5 ? "PREDICTING..." : "STABILIZED";
+                statusText.style.color = "#0ff";
+                ring.classList.remove('snapped');
+            }
+            
+            const rect = crosshair.getBoundingClientRect();
+            crosshair.style.left = (rect.left + rect.width/2 + x) + 'px';
+            crosshair.style.top = (rect.top + rect.height/2 + y) + 'px';
+        });
+    </script>
+</body>
+</html>
